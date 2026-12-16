@@ -1,0 +1,331 @@
+# -*- coding: utf-8 -*-
+"""W04. Latent Representation (AE)  ·  HalfCheetah   (단일 파일: 다른 모듈을 import하지 않음)
+
+계보     : -  →  Latent Representation (AE)
+바뀐 것   : 상태(영상)를 잠재 z로 압축·복원
+게임     : HalfCheetah-v5 
+실행     : python HalfCheetah/W04_Latent_Representation_AE.py --seed 10          (예산 --steps = gradient step 수, 결과: runs/Latent_Representation_AE_HalfCheetah/seed<k>/)
+읽는 법  : train() 안의 `# [PC] ...` 주석은 아래 의사코드의 같은 줄이다. 의사코드 순서대로 내려간다.
+           train() 앞: 공통 도구 → replay memory → 신경망 정의.
+규칙     : 보상을 쓰지 않는 표현 학습. 무작위 행동으로 모은 자료의 마지막 10%를 시험 자료로 둔다.
+           판정(학습 확인) = 시험 손실이 학습 전의 절반 이하, AE는 평균 이미지 기준선보다 낮음, JEPA는 잠재 퍼짐 latent_std >= 0.05.
+생성     : tools/build_single.py   (이 파일을 직접 고치지 말고 생성기를 고친 뒤 다시 만든다)
+
+Pseudocode — Latent Representation (AE)   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+Input  : encoder e, decoder d
+Parameters : gradient steps K, minibatch size B, learning rate α
+Collect N observations (state vectors or 84 × 84 RGB frames) and actions with random actions; hold out the last 10% as D_test
+Measure the loss on D_test before training (initial loss)
+for k = 1, K do
+    Sample a minibatch from D_train
+    x̂ = d(e(x))   ◀
+    L = ‖x̂ − x‖²   ◀
+    θ ← θ − α ∇_θ L
+    every K/10 steps: loss on D_test
+end for
+Report the final D_test loss and the loss of the mean-image baseline
+"""
+
+import argparse
+import copy
+import csv
+import itertools
+import json
+import os
+import random
+import time
+from collections import deque
+
+import gymnasium as gym
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import torch.optim as optim
+
+
+NAME = "Latent_Representation_AE_HalfCheetah"
+ENV_ID = "HalfCheetah-v5"
+ENV_KWARGS = {}
+# 하이퍼파라미터 (total_steps = 환경 step 예산, warm-up 포함)
+CFG = dict(
+    total_steps=24000, frames=30000, batch_size=256, lr=0.001,
+    latent=8,
+)
+
+# ======================================================================
+# 공통 도구 (의사코드 밖): 환경, 시드, 장치, 성공 판정, 관측 인코더, 기록·판정
+# ======================================================================
+def make_env():
+    return gym.make(ENV_ID, **ENV_KWARGS)
+
+
+def seed_everything(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def pick_device(prefer):
+    """cuda를 요청했는데 없으면 조용히 CPU로 바꾸지 않고 멈춘다."""
+    if prefer == "auto":
+        prefer = "cuda" if torch.cuda.is_available() else "cpu"
+    if prefer.startswith("cuda") and not torch.cuda.is_available():
+        raise SystemExit("device=cuda was requested but CUDA is not available")
+    return torch.device(prefer)
+
+
+def is_success(terminated, reward):
+    """Pendulum·HalfCheetah: 종료 상태가 없어 성공 개념 없음 (판정은 반환 기준값으로만)."""
+    return False
+
+
+def to_t(x, device, dtype=torch.float32):
+    return torch.as_tensor(np.asarray(x), dtype=dtype, device=device)
+
+
+def finish(out_dir, summary):
+    """의사코드 밖: 에피소드 판정이 없는 실행의 결과 저장."""
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+    print("[done] " + ", ".join(f"{k}={v}" for k, v in summary.items() if not isinstance(v, (list, dict))), flush=True)
+    print("RL_RUN_END status=ok", flush=True)
+
+
+class Recorder:
+    """train.csv / eval.csv / summary.json / curve.png. 판정은 학습 episode 이동 평균."""
+
+    def __init__(self, out_dir, name, seed, window=100):
+        os.makedirs(out_dir, exist_ok=True)
+        self.out_dir, self.name, self.seed, self.window = out_dir, name, seed, window
+        self.threshold = gym.spec(ENV_ID).reward_threshold
+        self.returns, self.evals = [], []
+        self.solved_episode = self.solved_step = self.first_success_step = None
+        self.t0 = time.time()
+        self.f_train = open(os.path.join(out_dir, "train.csv"), "w", newline="", encoding="utf-8")
+        self.w_train = csv.writer(self.f_train)
+        self.w_train.writerow(["step", "episode", "return", "length", "success", "ma"])
+        print(f"[run] {name} env={ENV_ID} {ENV_KWARGS} seed={seed} threshold={self.threshold} out={out_dir}", flush=True)
+
+    def episode(self, step, ret, length, success):
+        self.returns.append(ret)
+        ep = len(self.returns) - 1
+        if success and self.first_success_step is None:
+            self.first_success_step = step
+        ma = float(np.mean(self.returns[-self.window:])) if len(self.returns) >= self.window else None
+        if ma is not None and self.threshold is not None and self.solved_episode is None and ma >= self.threshold:
+            self.solved_episode, self.solved_step = ep, step
+        self.w_train.writerow([step, ep, round(ret, 4), length, int(success), "" if ma is None else round(ma, 4)])
+        if ep % 100 == 0:
+            self.f_train.flush()
+            print(f"[ep {ep}] step={step} return={ret:.2f} ma={ma} solved={self.solved_episode}", flush=True)
+
+    def evaluate(self, act_greedy, step, n_episodes):
+        env = make_env()
+        rets, succ = [], 0
+        for k in range(n_episodes):
+            s, _ = env.reset(seed=self.seed + 10_000 + k)
+            ret = 0.0
+            while True:
+                s, r, terminated, truncated, _ = env.step(act_greedy(s))
+                ret += float(r)
+                if terminated or truncated:
+                    succ += int(is_success(terminated, r))
+                    break
+            rets.append(ret)
+        self.evals.append((step, float(np.mean(rets)), succ / n_episodes))
+        env.close()
+
+    def close(self):
+        self.f_train.close()
+        with open(os.path.join(self.out_dir, "eval.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["step", "eval_return_mean", "eval_success_rate"])
+            w.writerows(self.evals)
+        r = np.asarray(self.returns, dtype=float)
+        last = r[-self.window:] if len(r) else np.zeros(1)
+        summary = dict(name=self.name, env=ENV_ID, env_kwargs=ENV_KWARGS, seed=self.seed, threshold=self.threshold,
+                       episodes=len(r), solved=self.solved_episode is not None, solved_episode=self.solved_episode,
+                       solved_step=self.solved_step, first_success_step=self.first_success_step,
+                       final_mean=float(last.mean()), final_std=float(last.std()),
+                       eval_last=self.evals[-1] if self.evals else None, wall_sec=round(time.time() - self.t0, 1))
+        with open(os.path.join(self.out_dir, "summary.json"), "w", encoding="utf-8") as f:
+            json.dump(summary, f, ensure_ascii=False, indent=2)
+        try:
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+            ax[0].plot(r, alpha=0.3, label="return")
+            if len(r) >= self.window:
+                ax[0].plot(np.arange(self.window - 1, len(r)), np.convolve(r, np.ones(self.window) / self.window, "valid"), label="ma100")
+            if self.threshold is not None:
+                ax[0].axhline(self.threshold, color="k", ls="--", lw=0.8)
+            ax[0].set_title(f"{self.name} seed{self.seed}")
+            ax[0].legend()
+            if self.evals:
+                e = np.asarray(self.evals)
+                ax[1].plot(e[:, 0], e[:, 1], label="greedy eval return")
+                ax[1].legend()
+            fig.tight_layout()
+            fig.savefig(os.path.join(self.out_dir, "curve.png"), dpi=100)
+            plt.close(fig)
+        except Exception as ex:
+            print(f"[plot] skipped: {ex}")
+        print(f"[done] solved={summary['solved']} solved_episode={self.solved_episode} "
+              f"final_mean={summary['final_mean']:.3f} wall={summary['wall_sec']}s", flush=True)
+        print("RL_RUN_END status=ok", flush=True)
+
+
+def reset_env(env, seed=None):
+    return (env.reset(seed=seed) if seed is not None else env.reset())[0]
+
+
+# ======================================================================
+# 신경망 (의사코드 Input)
+# ======================================================================
+def make_encoder(obs_dim, latent):
+    return nn.Sequential(nn.Linear(obs_dim, 128), nn.ReLU(), nn.Linear(128, latent))
+
+
+def make_decoder(obs_dim, latent):
+    return nn.Sequential(nn.Linear(latent, 128), nn.ReLU(), nn.Linear(128, obs_dim))
+
+
+def block_mask(x, size, rng, time_len=None):
+    """legacy random_block_mask / tube_mask: 무작위 정사각형(영상이면 연속 time_len frame)을 0으로."""
+    y = x.clone()
+    H = x.shape[-1]
+    for i in range(x.shape[0]):
+        top, left = int(rng.integers(0, H - size + 1)), int(rng.integers(0, H - size + 1))
+        if time_len is None:
+            y[i, :, top:top + size, left:left + size] = 0.0
+        else:
+            t0 = int(rng.integers(0, x.shape[1] - time_len + 1))
+            y[i, t0:t0 + time_len, :, top:top + size, left:left + size] = 0.0
+    return y
+
+
+def ema_update(target, online, tau):
+    with torch.no_grad():
+        for pt, po in zip(target.parameters(), online.parameters()):
+            pt.mul_(tau).add_((1 - tau) * po)
+
+
+# ======================================================================
+# train(): 의사코드 순서
+# ======================================================================
+def train(seed, total_steps, out_dir, device, name):
+    cfg = dict(CFG)
+    quick = total_steps <= 5000
+    if quick:
+        cfg.update(frames=600, batch_size=8)
+        total_steps = min(total_steps, 300)
+    seed_everything(seed)
+    rng = np.random.default_rng(seed)
+    env = make_env()
+    env.action_space.seed(seed)
+    device = pick_device(device)
+    t0 = time.time()
+    os.makedirs(out_dir, exist_ok=True)
+    obs_dim = env.observation_space.shape[0]
+    LAT = cfg["latent"]
+    print(f"[run] {name} env={ENV_ID} seed={seed} steps={total_steps} frames={cfg['frames']} out={out_dir}", flush=True)
+
+    # [PC] Input  : encoder e, decoder d
+    enc, dec = make_encoder(obs_dim, LAT).to(device), make_decoder(obs_dim, LAT).to(device)
+    params = list(enc.parameters()) + list(dec.parameters())
+    # [PC] Parameters : gradient steps K, minibatch size B, learning rate α
+    K, B = total_steps, cfg["batch_size"]
+    opt = optim.Adam(params, lr=cfg["lr"])
+    # [PC] Collect N observations (state vectors or 84 × 84 RGB frames) and actions with random actions; hold out the last 10% as D_test
+    X, A = [], []
+    s = reset_env(env, seed)
+    for _ in range(cfg["frames"]):
+        a = env.action_space.sample()
+        X.append(np.asarray(s))
+        A.append(a)
+        s2, _, terminated, truncated, _ = env.step(a)
+        s = reset_env(env) if (terminated or truncated) else s2
+    env.close()
+    X, A = np.asarray(X), np.asarray(A)
+    n_tr = int(len(X) * 0.9)
+    mu, sd = X[:n_tr].mean(0), X[:n_tr].std(0) + 1e-5
+    Xt = torch.as_tensor((X - mu) / sd, dtype=torch.float32, device=device)
+    get = lambda idx: Xt[torch.as_tensor(idx, device=device)]
+    span = cfg.get("span", 1)                      # 한 표본이 쓰는 연속 frame 수
+    tr_idx = np.arange(0, n_tr - span)
+    te_idx = np.arange(n_tr, len(X) - span)
+    tau = cfg.get("ema", 0.996)
+
+    def loss_on(idx, mrng):
+        """표본 시작 번호 idx의 손실 (의사코드 forward · loss)."""
+        x = get(idx)
+        # 의사코드 forward: reconstruct
+        out = dec(enc(x))
+        # 의사코드 loss: reconstruction loss
+        return F.mse_loss(out, x)
+
+    def test_loss():
+        mrng = np.random.default_rng(12345)        # 같은 가림 위치로 비교
+        with torch.no_grad():
+            parts = [float(loss_on(te_idx[i:i + B], mrng)) for i in range(0, min(len(te_idx), 20 * B), B)]
+        return float(np.mean(parts))
+
+    # [PC] Measure the loss on D_test before training (initial loss)
+    init_loss = test_loss()
+    log = [(0, None, init_loss)]
+    print(f"[eval] step=0 test_loss={init_loss:.6f}", flush=True)
+    # [PC] for k = 1, K do
+    for k in range(1, K + 1):
+        # [PC] Sample a minibatch from D_train
+        idx = rng.choice(tr_idx, size=B)
+        # [PC] x̂ = d(e(x))
+        # [PC] L = ‖x̂ − x‖²
+        loss = loss_on(idx, rng)
+        # [PC] θ ← θ − α ∇_θ L
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        # [PC] every K/10 steps: loss on D_test
+        if k % max(1, K // 10) == 0 or k == K:
+            tl = test_loss()
+            log.append((k, loss.item(), tl))
+            print(f"[eval] step={k} train_loss={loss.item():.6f} test_loss={tl:.6f}", flush=True)
+    # [PC] Report the final D_test loss and the loss of the mean-image baseline
+    final = log[-1][2]
+    summary = dict(name=name, env=ENV_ID, seed=seed, steps=K, frames=len(X), initial_loss=round(init_loss, 6),
+                   final_loss=round(final, 6), loss_ratio=round(final / max(init_loss, 1e-12), 4))
+    with torch.no_grad():
+        mean_img = torch.stack([get(tr_idx[i:i + B]).mean(0) for i in range(0, min(len(tr_idx), 20 * B), B)]).mean(0)
+        base = float(np.mean([F.mse_loss(mean_img.expand_as(get(te_idx[i:i + B])), get(te_idx[i:i + B])).item()
+                              for i in range(0, min(len(te_idx), 20 * B), B)]))
+    summary["baseline_loss"] = round(base, 6)                  # 평균 이미지(상태)로 예측한 손실
+    summary["wall_sec"] = round(time.time() - t0, 1)
+    with open(os.path.join(out_dir, "train_log.csv"), "w", newline="", encoding="utf-8") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["step", "train_loss", "test_loss"])
+        wr.writerows(log)
+    finish(out_dir, summary)
+
+
+# ======================================================================
+# 실행
+# ======================================================================
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--steps", type=int, default=None, help="environment step budget (default: CFG['total_steps'])")
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--out", default="runs")
+    args = ap.parse_args()
+    out = os.path.join(args.out, NAME, f"seed{args.seed}")
+    if os.path.exists(os.path.join(out, "summary.json")):
+        print(f"[skip] already finished: {out}")
+        print("RL_RUN_END status=skipped")
+    else:
+        train(args.seed, args.steps or CFG["total_steps"], out, args.device, NAME)
+

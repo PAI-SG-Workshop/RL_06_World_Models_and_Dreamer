@@ -1,0 +1,25 @@
+name,seed,episodes,initial,final,solved,normalized,bc_normalized,verdict,basis,wall_sec
+Action_conditioned_JEPA_Breakout,1,,0.737,0.0,,,,needs tuning (2027),"test loss 0.7372 -> 2e-06, latent_std 0.0006",79.9
+AutoEncoder_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 7.6e-05 (mean-image 0.000723),136.6
+Dreamer_V1_Breakout,1,124,0.167,0.54,False,,,learns,gain +0.37,730.7
+Dreamer_V1_CartPole,1,155,29.267,171.77,False,,,learns,gain +142.50,844.4
+Dreamer_V1_HalfCheetah,1,48,-493.681,618.436,False,,,learns,gain +1112.12,1389.2
+Dreamer_V2_Breakout,1,117,0.364,0.84,False,,,learns,gain +0.48,635.0
+Dreamer_V2_CartPole,1,118,52.818,220.62,False,,,learns,gain +167.80,975.1
+Dreamer_V2_HalfCheetah,1,44,-498.07,255.827,False,,,learns,gain +753.90,1137.0
+Dreamer_V3_Breakout,1,142,1.143,1.05,False,,,needs tuning (2027),gain -0.09,767.9
+Dreamer_V3_CartPole,1,195,24.526,110.59,False,,,learns,gain +86.06,968.3
+Dreamer_V3_HalfCheetah,1,48,-285.964,873.385,False,,,learns,gain +1159.35,1484.1
+Gaussian_RSSM_CartPole,1,37,77.8,125.324,False,,,learns,gain +47.52,170.9
+Gaussian_RSSM_HalfCheetah,1,20,-307.826,-294.901,False,,,needs tuning (2027),gain +12.92,352.7
+I_JEPA_Breakout,1,,0.824,0.0,,,,needs tuning (2027),"test loss 0.8241 -> 2e-06, latent_std 0.001",96.6
+Latent_Representation_AE_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 7.7e-05 (mean-image 0.000723),123.5
+Latent_Representation_AE_HalfCheetah,1,,1.005,0.263,,,,learns,test loss 1.005 -> 0.2631 (mean-image 1.013),15.0
+Latent_World_Model_CartPole,1,16,359.6,302.75,False,,,needs tuning (2027),gain -56.85,65.3
+Latent_World_Model_HalfCheetah,1,20,-268.871,-270.429,False,,,needs tuning (2027),gain -1.56,203.5
+Masked_AutoEncoder_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 0.000178 (mean-image 0.000723),155.4
+Multi_horizon_JEPA_Breakout,1,,0.739,0.0,,,,needs tuning (2027),"test loss 0.7388 -> 1e-06, latent_std 0.0008",375.0
+PlaNet_CartPole,1,35,105.0,134.657,False,,,learns,gain +29.66,339.6
+PlaNet_HalfCheetah,1,20,-17.523,-15.736,False,,,learns,gain +1.79,1063.4
+Temporal_JEPA_Breakout,1,,0.64,0.0,,,,needs tuning (2027),"test loss 0.6399 -> 3.8e-05, latent_std 0.0094",134.4
+V_JEPA_Breakout,1,,0.761,0.0,,,,needs tuning (2027),"test loss 0.7607 -> 1e-06, latent_std 0.0001",300.5
