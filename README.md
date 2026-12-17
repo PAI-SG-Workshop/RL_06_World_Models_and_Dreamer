@@ -30,7 +30,34 @@ Model information in this README is generated from the working-group model list 
 
 ## Results (report seeds 10-14)
 
-No report-seed (10-14) results yet. The test procedure is in WG-RL-13 docs/PROCESS.md.
+| Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
+|---|---|---|---|---|---|
+| Action_conditioned_JEPA_Breakout | 5 | - | - | - | - |
+| AutoEncoder_Breakout | 5 | - | - | - | - |
+| Dreamer_V1_Breakout | 5 | 0/5 | - | 0.750 | - |
+| Dreamer_V1_CartPole | 5 | 0/5 | - | 160.542 | - |
+| Dreamer_V1_HalfCheetah | 5 | 0/5 | - | 1399.359 | - |
+| Dreamer_V2_Breakout | 5 | 0/5 | - | 0.940 | - |
+| Dreamer_V2_CartPole | 5 | 0/5 | - | 313.994 | - |
+| Dreamer_V2_HalfCheetah | 5 | 0/5 | - | 1389.288 | - |
+| Dreamer_V3_Breakout | 5 | 0/5 | - | 1.272 | - |
+| Dreamer_V3_CartPole | 5 | 0/5 | - | 232.000 | - |
+| Dreamer_V3_HalfCheetah | 5 | 0/5 | - | 1654.044 | - |
+| Gaussian_RSSM_CartPole | 5 | 0/5 | - | 188.190 | - |
+| Gaussian_RSSM_HalfCheetah | 5 | 0/5 | - | -258.717 | - |
+| I_JEPA_Breakout | 5 | - | - | - | - |
+| Latent_Representation_AE_Breakout | 5 | - | - | - | - |
+| Latent_Representation_AE_HalfCheetah | 5 | - | - | - | - |
+| Latent_World_Model_CartPole | 5 | 0/5 | - | 409.654 | - |
+| Latent_World_Model_HalfCheetah | 5 | 0/5 | - | -163.895 | - |
+| Masked_AutoEncoder_Breakout | 5 | - | - | - | - |
+| Multi_horizon_JEPA_Breakout | 5 | - | - | - | - |
+| PlaNet_CartPole | 5 | 0/5 | - | 250.294 | - |
+| PlaNet_HalfCheetah | 5 | 0/5 | - | -15.244 | - |
+| Temporal_JEPA_Breakout | 5 | - | - | - | - |
+| V_JEPA_Breakout | 5 | - | - | - | - |
+
+Source: results/summary.csv; curves: results/curves/
 
 ## Learning check (1 seed, about 25% of the full budget)
 

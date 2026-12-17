@@ -1,0 +1,121 @@
+name,seed,solved,solved_episode,final_mean,final_std,eval_last,greedy_success_rate,final_rmse,V_start,final_avg_reward,final_pct_optimal,plan_length,evaluated,sweeps,wall_sec
+Action_conditioned_JEPA_Breakout,10,,,,,,,,,,,,,,367.4
+Action_conditioned_JEPA_Breakout,11,,,,,,,,,,,,,,253.1
+Action_conditioned_JEPA_Breakout,12,,,,,,,,,,,,,,246.2
+Action_conditioned_JEPA_Breakout,13,,,,,,,,,,,,,,244.5
+Action_conditioned_JEPA_Breakout,14,,,,,,,,,,,,,,205.1
+AutoEncoder_Breakout,10,,,,,,,,,,,,,,637.0
+AutoEncoder_Breakout,11,,,,,,,,,,,,,,637.0
+AutoEncoder_Breakout,12,,,,,,,,,,,,,,637.0
+AutoEncoder_Breakout,13,,,,,,,,,,,,,,612.7
+AutoEncoder_Breakout,14,,,,,,,,,,,,,,613.4
+Dreamer_V1_Breakout,10,False,,0.85,1.0712142642814275,"[100039, 0.4, 0.0]",,,,,,,,,3029.5
+Dreamer_V1_Breakout,11,False,,0.6,0.9165151389911679,"[100148, 0.4, 0.0]",,,,,,,,,2871.3
+Dreamer_V1_Breakout,12,False,,0.52,0.8772684879784524,"[100167, 0.4, 0.0]",,,,,,,,,2862.5
+Dreamer_V1_Breakout,13,False,,0.49,0.8543418519538886,"[100148, 0.4, 0.0]",,,,,,,,,2840.1
+Dreamer_V1_Breakout,14,False,,1.29,1.151477311977965,"[100196, 1.9, 0.0]",,,,,,,,,2842.7
+Dreamer_V1_CartPole,10,False,,113.59,10.26751673969904,"[100026, 109.3, 0.0]",,,,,,,,,3433.5
+Dreamer_V1_CartPole,11,False,,141.93,45.78651657420556,"[100100, 118.0, 0.0]",,,,,,,,,3383.9
+Dreamer_V1_CartPole,12,False,,201.32,66.98938423362317,"[100149, 159.8, 0.0]",,,,,,,,,3380.2
+Dreamer_V1_CartPole,13,False,,158.72,66.50895879503753,"[100095, 135.7, 0.0]",,,,,,,,,3367.6
+Dreamer_V1_CartPole,14,False,,187.15,68.32837990176557,"[100156, 222.1, 0.0]",,,,,,,,,3389.6
+Dreamer_V1_HalfCheetah,10,False,,1149.411586006294,803.9400168718624,"[200000, 1583.7535017626076, 0.0]",,,,,,,,,5769.7
+Dreamer_V1_HalfCheetah,11,False,,2097.570884782203,259.16187911044096,"[200000, 2121.3388440775466, 0.0]",,,,,,,,,5674.7
+Dreamer_V1_HalfCheetah,12,False,,1113.8754741759822,124.05166007398859,"[200000, 1459.5725519331122, 0.0]",,,,,,,,,5648.4
+Dreamer_V1_HalfCheetah,13,False,,1343.0838751832475,791.0046725649255,"[200000, 1945.604785350993, 0.0]",,,,,,,,,5658.1
+Dreamer_V1_HalfCheetah,14,False,,1292.8544122586886,890.6252115887675,"[200000, 1374.7818945066572, 0.0]",,,,,,,,,5608.2
+Dreamer_V2_Breakout,10,False,,1.22,1.1796609682446901,"[100107, 1.7, 0.0]",,,,,,,,,3073.0
+Dreamer_V2_Breakout,11,False,,0.81,1.0834666584625483,"[100123, 0.4, 0.0]",,,,,,,,,3047.5
+Dreamer_V2_Breakout,12,False,,0.99,1.2041179344233688,"[100049, 0.3, 0.0]",,,,,,,,,3021.5
+Dreamer_V2_Breakout,13,False,,0.96,1.0384603988597734,"[100085, 0.0, 0.0]",,,,,,,,,3056.1
+Dreamer_V2_Breakout,14,False,,0.72,1.0205880657738458,"[100148, 0.4, 0.0]",,,,,,,,,3039.7
+Dreamer_V2_CartPole,10,False,,188.67,92.46448561474833,"[100229, 189.3, 0.0]",,,,,,,,,3912.0
+Dreamer_V2_CartPole,11,False,,343.43,118.85017921736593,"[100165, 179.4, 0.0]",,,,,,,,,3926.3
+Dreamer_V2_CartPole,12,False,,124.3,30.889318542175708,"[100052, 156.0, 0.0]",,,,,,,,,3915.4
+Dreamer_V2_CartPole,13,False,,469.84,74.02495795338218,"[100000, 450.6, 0.4]",,,,,,,,,3928.9
+Dreamer_V2_CartPole,14,False,,443.73,94.74712185602264,"[100456, 500.0, 1.0]",,,,,,,,,3943.2
+Dreamer_V2_HalfCheetah,10,False,,1134.0437385105085,78.52671721793418,"[200000, 1135.6365053463949, 0.0]",,,,,,,,,4822.8
+Dreamer_V2_HalfCheetah,11,False,,1101.4678566993564,460.84664614377425,"[200000, 907.7095259105878, 0.0]",,,,,,,,,4813.3
+Dreamer_V2_HalfCheetah,12,False,,1294.907827511478,659.0870650252378,"[200000, 880.0051023187167, 0.0]",,,,,,,,,4782.9
+Dreamer_V2_HalfCheetah,13,False,,1985.9041249383981,195.26357239214752,"[200000, 2042.6221043680089, 0.0]",,,,,,,,,4801.5
+Dreamer_V2_HalfCheetah,14,False,,1430.1189316522841,332.5094285085623,"[200000, 1151.6518757085632, 0.0]",,,,,,,,,4798.7
+Dreamer_V3_Breakout,10,False,,1.19,1.0554146104730595,"[100126, 0.0, 0.0]",,,,,,,,,3194.6
+Dreamer_V3_Breakout,11,False,,1.03,0.9322553298319083,"[100101, 0.0, 0.0]",,,,,,,,,3182.0
+Dreamer_V3_Breakout,12,False,,1.64,1.0537551897855593,"[100189, 0.1, 0.0]",,,,,,,,,3182.0
+Dreamer_V3_Breakout,13,False,,1.25,1.0988630487917956,"[100133, 0.6, 0.0]",,,,,,,,,3160.1
+Dreamer_V3_Breakout,14,False,,1.25,1.061838029079765,"[100016, 1.1, 0.0]",,,,,,,,,3118.1
+Dreamer_V3_CartPole,10,False,,366.55,138.4477067343479,"[100257, 347.5, 0.0]",,,,,,,,,3918.6
+Dreamer_V3_CartPole,11,False,,154.37,49.31868915532934,"[100070, 142.4, 0.0]",,,,,,,,,3903.9
+Dreamer_V3_CartPole,12,False,,289.74,100.81583407381997,"[100172, 215.4, 0.0]",,,,,,,,,3911.0
+Dreamer_V3_CartPole,13,False,,144.03,46.00249014999079,"[100085, 143.0, 0.0]",,,,,,,,,3884.5
+Dreamer_V3_CartPole,14,False,,205.31,72.0234260501401,"[100100, 237.4, 0.0]",,,,,,,,,3858.9
+Dreamer_V3_HalfCheetah,10,False,,2779.8791295956553,138.52544038663018,"[200000, 2810.232764552413, 0.0]",,,,,,,,,6781.4
+Dreamer_V3_HalfCheetah,11,False,,377.26405289835026,1023.9869647115335,"[200000, 800.1818977581898, 0.0]",,,,,,,,,6782.0
+Dreamer_V3_HalfCheetah,12,False,,587.9170521314802,90.01210235496256,"[200000, 676.3283181320204, 0.0]",,,,,,,,,6803.7
+Dreamer_V3_HalfCheetah,13,False,,2966.113896819757,1231.7200460336417,"[200000, 3812.577288620545, 0.0]",,,,,,,,,6290.4
+Dreamer_V3_HalfCheetah,14,False,,1559.0468925524415,522.3715550010335,"[200000, 1895.0850364987443, 0.0]",,,,,,,,,6282.9
+Gaussian_RSSM_CartPole,10,False,,165.23,78.17312261896667,,,,,,,,,,736.2
+Gaussian_RSSM_CartPole,11,False,,185.35,86.92322762069985,,,,,,,,,,706.0
+Gaussian_RSSM_CartPole,12,False,,232.05,130.51876301896215,,,,,,,,,,648.2
+Gaussian_RSSM_CartPole,13,False,,153.1,65.09124365074,,,,,,,,,,775.1
+Gaussian_RSSM_CartPole,14,False,,205.22,116.36353208802146,,,,,,,,,,693.9
+Gaussian_RSSM_HalfCheetah,10,False,,-266.9792789126569,68.1617683832345,,,,,,,,,,1511.6
+Gaussian_RSSM_HalfCheetah,11,False,,-271.1542321276276,72.55536818623335,,,,,,,,,,1519.4
+Gaussian_RSSM_HalfCheetah,12,False,,-254.82973164044986,63.99943367009574,,,,,,,,,,1527.3
+Gaussian_RSSM_HalfCheetah,13,False,,-246.13514203654822,74.70263036652922,,,,,,,,,,1529.8
+Gaussian_RSSM_HalfCheetah,14,False,,-254.48586032611,65.92567815383259,,,,,,,,,,1551.1
+I_JEPA_Breakout,10,,,,,,,,,,,,,,296.5
+I_JEPA_Breakout,11,,,,,,,,,,,,,,285.5
+I_JEPA_Breakout,12,,,,,,,,,,,,,,277.4
+I_JEPA_Breakout,13,,,,,,,,,,,,,,274.5
+I_JEPA_Breakout,14,,,,,,,,,,,,,,305.0
+Latent_Representation_AE_Breakout,10,,,,,,,,,,,,,,591.3
+Latent_Representation_AE_Breakout,11,,,,,,,,,,,,,,597.0
+Latent_Representation_AE_Breakout,12,,,,,,,,,,,,,,595.7
+Latent_Representation_AE_Breakout,13,,,,,,,,,,,,,,596.2
+Latent_Representation_AE_Breakout,14,,,,,,,,,,,,,,480.2
+Latent_Representation_AE_HalfCheetah,10,,,,,,,,,,,,,,42.1
+Latent_Representation_AE_HalfCheetah,11,,,,,,,,,,,,,,41.8
+Latent_Representation_AE_HalfCheetah,12,,,,,,,,,,,,,,42.3
+Latent_Representation_AE_HalfCheetah,13,,,,,,,,,,,,,,42.3
+Latent_Representation_AE_HalfCheetah,14,,,,,,,,,,,,,,42.5
+Latent_World_Model_CartPole,10,False,,349.7564102564103,141.80730749474307,,,,,,,,,,343.6
+Latent_World_Model_CartPole,11,False,,427.734375,116.09159129049517,,,,,,,,,,301.9
+Latent_World_Model_CartPole,12,False,,440.85483870967744,99.95819235321524,,,,,,,,,,298.4
+Latent_World_Model_CartPole,13,False,,425.703125,132.22089468096326,,,,,,,,,,278.1
+Latent_World_Model_CartPole,14,False,,404.22058823529414,136.16802397257274,,,,,,,,,,281.7
+Latent_World_Model_HalfCheetah,10,False,,-195.91041042473447,65.94237698038708,,,,,,,,,,913.0
+Latent_World_Model_HalfCheetah,11,False,,-95.14134803083047,63.5648852798553,,,,,,,,,,883.5
+Latent_World_Model_HalfCheetah,12,False,,-195.33398775093593,60.83121808228776,,,,,,,,,,883.2
+Latent_World_Model_HalfCheetah,13,False,,-165.57815249848463,66.53772647594371,,,,,,,,,,901.1
+Latent_World_Model_HalfCheetah,14,False,,-167.51243338129515,74.01413543880413,,,,,,,,,,910.3
+Masked_AutoEncoder_Breakout,10,,,,,,,,,,,,,,700.7
+Masked_AutoEncoder_Breakout,11,,,,,,,,,,,,,,660.8
+Masked_AutoEncoder_Breakout,12,,,,,,,,,,,,,,661.2
+Masked_AutoEncoder_Breakout,13,,,,,,,,,,,,,,643.3
+Masked_AutoEncoder_Breakout,14,,,,,,,,,,,,,,526.2
+Multi_horizon_JEPA_Breakout,10,,,,,,,,,,,,,,805.5
+Multi_horizon_JEPA_Breakout,11,,,,,,,,,,,,,,804.8
+Multi_horizon_JEPA_Breakout,12,,,,,,,,,,,,,,796.8
+Multi_horizon_JEPA_Breakout,13,,,,,,,,,,,,,,1267.6
+Multi_horizon_JEPA_Breakout,14,,,,,,,,,,,,,,1300.1
+PlaNet_CartPole,10,False,,242.3,102.16383900382756,,,,,,,,,,1630.9
+PlaNet_CartPole,11,False,,255.41,139.08350693018926,,,,,,,,,,1624.1
+PlaNet_CartPole,12,False,,271.42,129.31010633357317,,,,,,,,,,1613.1
+PlaNet_CartPole,13,False,,232.53,119.2721639780213,,,,,,,,,,1629.7
+PlaNet_CartPole,14,False,,249.81,135.83679140792452,,,,,,,,,,1612.3
+PlaNet_HalfCheetah,10,False,,-15.806558770827577,4.869861146973,,,,,,,,,,4977.4
+PlaNet_HalfCheetah,11,False,,-14.212726566932487,4.662859336835725,,,,,,,,,,5004.5
+PlaNet_HalfCheetah,12,False,,-17.17150967039405,4.349838149588645,,,,,,,,,,4984.3
+PlaNet_HalfCheetah,13,False,,-11.960476211413647,4.384002588965598,,,,,,,,,,4987.3
+PlaNet_HalfCheetah,14,False,,-17.06737389485448,3.520087309482691,,,,,,,,,,4967.7
+Temporal_JEPA_Breakout,10,,,,,,,,,,,,,,660.3
+Temporal_JEPA_Breakout,11,,,,,,,,,,,,,,671.1
+Temporal_JEPA_Breakout,12,,,,,,,,,,,,,,699.9
+Temporal_JEPA_Breakout,13,,,,,,,,,,,,,,635.8
+Temporal_JEPA_Breakout,14,,,,,,,,,,,,,,616.6
+V_JEPA_Breakout,10,,,,,,,,,,,,,,970.4
+V_JEPA_Breakout,11,,,,,,,,,,,,,,1745.1
+V_JEPA_Breakout,12,,,,,,,,,,,,,,1857.1
+V_JEPA_Breakout,13,,,,,,,,,,,,,,1871.1
+V_JEPA_Breakout,14,,,,,,,,,,,,,,1875.0
