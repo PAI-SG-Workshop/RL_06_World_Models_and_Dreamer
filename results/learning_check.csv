@@ -19,6 +19,9 @@ Latent_World_Model_CartPole,1,16,359.6,302.75,False,,,needs tuning (2027),gain -
 Latent_World_Model_HalfCheetah,1,20,-268.871,-270.429,False,,,needs tuning (2027),gain -1.56,203.5
 Masked_AutoEncoder_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 0.000178 (mean-image 0.000723),155.4
 Multi_horizon_JEPA_Breakout,1,,0.739,0.0,,,,needs tuning (2027),"test loss 0.7388 -> 1e-06, latent_std 0.0008",375.0
+MuZero_CartPole,1,133,21.308,118.78,False,,,learns,gain +97.47,561.5
+MuZero_FrozenLake,1,33,0.0,0.0,False,,,needs tuning (2027),gain +0.00,60.4
+MuZero_MountainCar,1,125,-200.0,-200.0,False,,,needs tuning (2027),gain +0.00,1094.9
 PlaNet_CartPole,1,35,105.0,134.657,False,,,learns,gain +29.66,339.6
 PlaNet_HalfCheetah,1,20,-17.523,-15.736,False,,,learns,gain +1.79,1063.4
 Temporal_JEPA_Breakout,1,,0.64,0.0,,,,needs tuning (2027),"test loss 0.6399 -> 3.8e-05, latent_std 0.0094",134.4

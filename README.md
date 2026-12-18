@@ -1,6 +1,6 @@
 # WG-RL-06 World_Models_and_Dreamer
 
-> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch04 · Environments: Breakout, CartPole, HalfCheetah
+> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch04 · Environments: Breakout, CartPole, FrozenLake, HalfCheetah, MountainCar
 
 Latent world models, RSSM, PlaNet, Dreamer V1-V3, JEPA, MuZero.
 
@@ -10,7 +10,7 @@ Model information in this README is generated from the working-group model list 
 
 | ID | Algorithm | Parent → change | Code (one file per environment) | Status | WikiDocs | Book |
 |---|---|---|---|---|---|---|
-| M08 | MuZero | - → learned model + MCTS | planned: FrozenLake, MountainCar, CartPole | Planned | M-09 | V30 04_04 |
+| M08 | MuZero | - → learned model + MCTS | [CartPole](CartPole/M08_MuZero.py)<br>[FrozenLake](FrozenLake/M08_MuZero.py)<br>[MountainCar](MountainCar/M08_MuZero.py) | Planned | M-09 | V30 04_04 |
 | W04 | Latent Representation (autoencoder) | - → compress and reconstruct the state | [Breakout](Breakout/W04_Latent_Representation_AE.py)<br>[HalfCheetah](HalfCheetah/W04_Latent_Representation_AE.py) | Legacy code |  | V30 04_02 |
 | W05 | Latent World Model | W03 + W04 → latent dynamics + decoder, reward and done heads | [CartPole](CartPole/W05_Latent_World_Model.py)<br>[HalfCheetah](HalfCheetah/W05_Latent_World_Model.py) | Legacy code |  | V30 04_02 |
 | W06 | Gaussian RSSM | W05 → deterministic h_t + stochastic z_t, prior/posterior, KL | [CartPole](CartPole/W06_Gaussian_RSSM.py)<br>[HalfCheetah](HalfCheetah/W06_Gaussian_RSSM.py) | Legacy code |  | V30 04_03 |
@@ -26,7 +26,7 @@ Model information in this README is generated from the working-group model list 
 | R06 | Multi-horizon JEPA | R05 → H-step chained prediction | [Breakout](Breakout/R06_Multi_horizon_JEPA.py) | Legacy code |  | V30 04_06 |
 | R07 | V-JEPA | R03 → 3D-conv video encoder + tube masks | [Breakout](Breakout/R07_V_JEPA.py) | Legacy code |  | V30 04_06 |
 
-14 of 15 models have code.
+15 of 15 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -85,12 +85,15 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Latent_World_Model_HalfCheetah | 1 | -268.871 | -270.429 | needs tuning (2027) | gain -1.56 |
 | Masked_AutoEncoder_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 0.000178 (mean-image 0.000723) |
 | Multi_horizon_JEPA_Breakout | 1 | 0.739 | 0.0 | needs tuning (2027) | test loss 0.7388 -> 1e-06, latent_std 0.0008 |
+| MuZero_CartPole | 1 | 21.308 | 118.78 | learns | gain +97.47 |
+| MuZero_FrozenLake | 1 | 0.0 | 0.0 | needs tuning (2027) | gain +0.00 |
+| MuZero_MountainCar | 1 | -200.0 | -200.0 | needs tuning (2027) | gain +0.00 |
 | PlaNet_CartPole | 1 | 105.0 | 134.657 | learns | gain +29.66 |
 | PlaNet_HalfCheetah | 1 | -17.523 | -15.736 | learns | gain +1.79 |
 | Temporal_JEPA_Breakout | 1 | 0.64 | 0.0 | needs tuning (2027) | test loss 0.6399 -> 3.8e-05, latent_std 0.0094 |
 | V_JEPA_Breakout | 1 | 0.761 | 0.0 | needs tuning (2027) | test loss 0.7607 -> 1e-06, latent_std 0.0001 |
 
-15 of 24 runs learn. Source: results/learning_check.csv
+16 of 27 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -116,6 +119,24 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 ## Pseudocode
 
 One indentation level = 4 spaces; ◀ marks a line changed relative to the parent algorithm.
+
+### M08 MuZero
+
+Parent: - · Change: learned model + MCTS
+
+```text
+Input  : representation s⁰ = h(o), dynamics (r^k, s^k) = g(s^{k−1}, a^k), prediction (p^k, v^k) = f(s^k);  replay of games
+Parameters : simulations per move S, pUCT c, Dirichlet noise, unroll K, n-step n, γ, |B|, temperature schedule
+for episode = 1, … until the step budget is used do
+    for each step do
+        MCTS from s⁰ = h(o): S simulations; select by pUCT  Q(s, a) + P(s, a) √N(s) / (1 + N(s, a)) · c (Q min-max normalized),
+            expand the leaf with g and f, back up the discounted value
+        Sample a from the root visit counts N(a)^{1/T}; store o, a, r, the visit distribution and the root value
+        every U steps: sample positions; unroll K steps with the stored actions;
+            L = Σ_k CE(π_t+k, p^k) + (z_t+k − v^k)² + (u_t+k − r^k)²  (z = n-step return bootstrapped with root values; values in h(x) scale)
+    end for
+end for
+```
 
 ### W04 Latent Representation (autoencoder)
 
