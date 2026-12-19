@@ -51,6 +51,9 @@ Model information in this README is generated from the working-group model list 
 | Latent_World_Model_CartPole | 5 | 0/5 | - | 409.654 | - |
 | Latent_World_Model_HalfCheetah | 5 | 0/5 | - | -163.895 | - |
 | Masked_AutoEncoder_Breakout | 5 | - | - | - | - |
+| MuZero_CartPole | 5 | 0/5 | - | 227.600 | - |
+| MuZero_FrozenLake | 5 | 0/5 | - | 0.008 | - |
+| MuZero_MountainCar | 5 | 0/5 | - | -200.000 | - |
 | Multi_horizon_JEPA_Breakout | 5 | - | - | - | - |
 | PlaNet_CartPole | 5 | 0/5 | - | 250.294 | - |
 | PlaNet_HalfCheetah | 5 | 0/5 | - | -15.244 | - |
