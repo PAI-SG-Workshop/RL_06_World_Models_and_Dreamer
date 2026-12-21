@@ -1,6 +1,6 @@
 # WG-RL-06 World_Models_and_Dreamer
 
-> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch04 · Environments: Breakout, CartPole, FrozenLake, HalfCheetah, MountainCar
+> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch04 · Environments: Breakout, CartPole, FrozenLake, HalfCheetah, InvertedPendulum, MountainCar
 
 Latent world models, RSSM, PlaNet, Dreamer V1-V3, JEPA, MuZero.
 
@@ -25,8 +25,22 @@ Model information in this README is generated from the working-group model list 
 | R05 | Action-conditioned JEPA | R04 → (z_t, a_t) → z_{t+1} | [Breakout](Breakout/R05_Action_conditioned_JEPA.py) | Legacy code |  | V30 04_06 |
 | R06 | Multi-horizon JEPA | R05 → H-step chained prediction | [Breakout](Breakout/R06_Multi_horizon_JEPA.py) | Legacy code |  | V30 04_06 |
 | R07 | V-JEPA | R03 → 3D-conv video encoder + tube masks | [Breakout](Breakout/R07_V_JEPA.py) | Legacy code |  | V30 04_06 |
+| W11 | World Models (Ha & Schmidhuber) | W04 → VAE + MDN-RNN + linear controller trained by CMA-ES | planned: CartPole, Breakout | Planned |  | V30 04_02 |
+| W12 | PETS | W03 → probabilistic ensemble dynamics + trajectory sampling + CEM | planned: CartPole, HalfCheetah | Planned |  | V10 07_02 |
+| W13 | MBPO | W12 + F12 → short branched model rollouts feed SAC | planned: MountainCarCont, HalfCheetah | Planned |  | V10 07_02 |
+| W14 | PILCO | W01 → Gaussian-process dynamics + analytic policy gradient | planned: MountainCarCont, InvertedPendulum | Planned |  | V10 07_02 |
+| W15 | TD-MPC | W07 → latent TOLD model + TD value + MPPI planning | planned: CartPole, HalfCheetah | Planned |  | V30 04_04 |
+| W16 | TD-MPC2 | W15 → SimNorm latents, discrete-regression values, multi-task scaling | planned: HalfCheetah | Planned |  | V30 04_05 |
+| W17 | IRIS | W10 → discrete autoencoder tokens + Transformer world model | planned: Breakout | Planned |  | V30 04_05 |
+| W18 | DIAMOND | W10 → pixel diffusion world model + imagined actor-critic | planned: Breakout | Planned |  | V30 04_05 |
+| W19 | AlphaZero | - → known-rules MCTS + policy/value network, self-play | planned: FrozenLake | Planned |  | V30 04_04 |
+| S01 | Neural ODE (dynamics) | W01 → continuous-time dynamics with an ODE solver | [HalfCheetah](HalfCheetah/S01_Neural_ODE.py)<br>[InvertedPendulum](InvertedPendulum/S01_Neural_ODE.py) | Planned |  | V10 07_01 |
+| S02 | HNN (Hamiltonian NN) | S01 → energy-conserving dynamics from a learned Hamiltonian | [InvertedPendulum](InvertedPendulum/S02_HNN.py) | Planned |  | V10 07_01 |
+| S03 | Deep Koopman | W01 → linear latent transition in a learned embedding | [HalfCheetah](HalfCheetah/S03_Deep_Koopman.py)<br>[InvertedPendulum](InvertedPendulum/S03_Deep_Koopman.py) | Planned |  | V10 07_01 |
+| S04 | Deep Kalman Filter | W06 → nonlinear Gaussian state-space model with variational inference | [HalfCheetah](HalfCheetah/S04_Deep_Kalman_Filter.py)<br>[InvertedPendulum](InvertedPendulum/S04_Deep_Kalman_Filter.py) | Planned |  | V10 07_01 |
+| S05 | VRNN | W06 → per-step VAE latent inside an RNN | [HalfCheetah](HalfCheetah/S05_VRNN.py)<br>[InvertedPendulum](InvertedPendulum/S05_VRNN.py) | Planned |  | V10 07_01 |
 
-15 of 15 models have code.
+20 of 29 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -70,6 +84,10 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 |---|---|---|---|---|---|
 | Action_conditioned_JEPA_Breakout | 1 | 0.737 | 0.0 | needs tuning (2027) | test loss 0.7372 -> 2e-06, latent_std 0.0006 |
 | AutoEncoder_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 7.6e-05 (mean-image 0.000723) |
+| Deep_Kalman_Filter_HalfCheetah | 1 | 1.036 | 0.122 | learns | test loss 1.036 -> 0.1216 (mean-image 1.743) |
+| Deep_Kalman_Filter_InvertedPendulum | 1 | 1.003 | 0.8 | needs tuning (2027) | test loss 1.003 -> 0.7998 (mean-image 1.327) |
+| Deep_Koopman_HalfCheetah | 1 | 1.048 | 0.156 | learns | test loss 1.048 -> 0.1558 (mean-image 1.743) |
+| Deep_Koopman_InvertedPendulum | 1 | 0.981 | 0.27 | learns | test loss 0.9809 -> 0.2702 (mean-image 1.327) |
 | Dreamer_V1_Breakout | 1 | 0.167 | 0.54 | learns | gain +0.37 |
 | Dreamer_V1_CartPole | 1 | 29.267 | 171.77 | learns | gain +142.50 |
 | Dreamer_V1_HalfCheetah | 1 | -493.681 | 618.436 | learns | gain +1112.12 |
@@ -81,6 +99,7 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Dreamer_V3_HalfCheetah | 1 | -285.964 | 873.385 | learns | gain +1159.35 |
 | Gaussian_RSSM_CartPole | 1 | 77.8 | 125.324 | learns | gain +47.52 |
 | Gaussian_RSSM_HalfCheetah | 1 | -307.826 | -294.901 | needs tuning (2027) | gain +12.92 |
+| HNN_InvertedPendulum | 1 | 1.329 | 0.062 | learns | test loss 1.329 -> 0.06224 (mean-image 1.327) |
 | I_JEPA_Breakout | 1 | 0.824 | 0.0 | needs tuning (2027) | test loss 0.8241 -> 2e-06, latent_std 0.001 |
 | Latent_Representation_AE_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 7.7e-05 (mean-image 0.000723) |
 | Latent_Representation_AE_HalfCheetah | 1 | 1.005 | 0.263 | learns | test loss 1.005 -> 0.2631 (mean-image 1.013) |
@@ -91,12 +110,16 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | MuZero_CartPole | 1 | 21.308 | 118.78 | learns | gain +97.47 |
 | MuZero_FrozenLake | 1 | 0.0 | 0.0 | needs tuning (2027) | gain +0.00 |
 | MuZero_MountainCar | 1 | -200.0 | -200.0 | needs tuning (2027) | gain +0.00 |
+| Neural_ODE_HalfCheetah | 1 | 1.754 | 0.132 | learns | test loss 1.754 -> 0.1324 (mean-image 1.743) |
+| Neural_ODE_InvertedPendulum | 1 | 1.415 | 0.058 | learns | test loss 1.415 -> 0.0577 (mean-image 1.327) |
 | PlaNet_CartPole | 1 | 105.0 | 134.657 | learns | gain +29.66 |
 | PlaNet_HalfCheetah | 1 | -17.523 | -15.736 | learns | gain +1.79 |
 | Temporal_JEPA_Breakout | 1 | 0.64 | 0.0 | needs tuning (2027) | test loss 0.6399 -> 3.8e-05, latent_std 0.0094 |
 | V_JEPA_Breakout | 1 | 0.761 | 0.0 | needs tuning (2027) | test loss 0.7607 -> 1e-06, latent_std 0.0001 |
+| VRNN_HalfCheetah | 1 | 1.042 | 0.094 | learns | test loss 1.042 -> 0.09405 (mean-image 1.743) |
+| VRNN_InvertedPendulum | 1 | 1.002 | 0.169 | learns | test loss 1.002 -> 0.1687 (mean-image 1.327) |
 
-16 of 27 runs learn. Source: results/learning_check.csv
+24 of 36 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -118,6 +141,7 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 - The files are converted from the working group's earlier single-script versions (Dreamer V1–V3, RSSM, PlaNet, JEPA); hyperparameters follow those scripts. Only `terminated` is used as the end of an episode in the targets.
 - World models and Dreamer: `--steps` counts environment steps including the random prefill. Breakout uses the ALE preprocessing of the original scripts (frame skip 4, 84 × 84 RGB, no episode end on life loss, FIRE after reset) and episodes capped at 200 agent steps; Breakout has no reward threshold, so only the learning curve is judged.
 - Representation learning (W04, R01–R07) uses no reward: `--steps` counts gradient steps on random-action frames, the last 10% are held out, and the learning check requires the held-out loss to halve, the autoencoders to beat the mean-image baseline and the JEPA target latents not to collapse (`latent_std` >= 0.05).
+- Learned dynamics (S01–S05: Neural ODE, HNN, Deep Koopman, Deep Kalman Filter, VRNN) use no reward: data are episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah), the last 10% of the episodes are held out, `--steps` counts gradient steps, and the learning check requires the held-out 16-step open-loop prediction error (normalized MSE, after 8 context states) to halve and to beat the no-change baseline. HNN uses the generalized velocities in place of canonical momenta and adds learned damping and an input map (port-Hamiltonian form).
 
 ## Pseudocode
 
@@ -439,6 +463,100 @@ for k = 1, K do
     every K/10 steps: loss on D_test
 end for
 Report the final D_test loss and the spread of the target latents (collapse check)
+```
+
+### S01 Neural ODE (dynamics)
+
+Parent: W01 · Change: continuous-time dynamics with an ODE solver
+
+```text
+Input  : vector field f_θ(s, a) = ds/dt;  one step ŝ' = RK4(f_θ, s, a) with step 1 (normalized time)   ◀
+Parameters : gradient steps K, batch size, learning rate, context C, horizon H
+D ← episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah); last 10% for test
+Normalize states by the training mean and std, actions by the action bound
+for k = 1, K do
+    Sample a minibatch of trajectory segments
+    L = mean over k of ‖ŝ_{t+k} − s_{t+k}‖²,  ŝ_{t+k} = RK4(f_θ, ŝ_{t+k−1}, a_{t+k−1})  (k-step unroll)   ◀
+    Gradient step on L (Adam, gradient norm clipped)
+    every N steps: open-loop error on test segments: from s_C roll the model H steps with the actions (its own predictions fed back)
+end for
+Report the error before training, after training and of the no-change baseline (last state held)
+```
+
+### S02 HNN (Hamiltonian NN)
+
+Parent: S01 · Change: energy-conserving dynamics from a learned Hamiltonian
+
+```text
+Input  : Hamiltonian H_θ(q, p) (scalar), input map G_θ(q), damping r ≥ 0;  s = (q, p) (p ≈ generalized velocity)   ◀
+    dq/dt = ∂H/∂p,  dp/dt = −∂H/∂q − r ⊙ ∂H/∂p + G_θ(q) a;  one step = RK4
+Parameters : gradient steps K, batch size, learning rate, context C, horizon H
+D ← episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah); last 10% for test
+Normalize states by the training mean and std, actions by the action bound
+for k = 1, K do
+    Sample a minibatch of trajectory segments
+    L = mean over k of ‖ŝ_{t+k} − s_{t+k}‖² with the Hamiltonian field (∂H by automatic differentiation)   ◀
+    Gradient step on L (Adam, gradient norm clipped)
+    every N steps: open-loop error on test segments: from s_C roll the model H steps with the actions (its own predictions fed back)
+end for
+Report the error before training, after training and of the no-change baseline (last state held)
+```
+
+### S03 Deep Koopman
+
+Parent: W01 · Change: linear latent transition in a learned embedding
+
+```text
+Input  : encoder φ(s) = [s, φ'(s)], linear latent dynamics z' = K z + B a, decoder ψ(z)   ◀
+Parameters : gradient steps K, batch size, learning rate, context C, horizon H
+D ← episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah); last 10% for test
+Normalize states by the training mean and std, actions by the action bound
+for k = 1, K do
+    Sample a minibatch of trajectory segments
+    L = ‖ψ(φ(s_t)) − s_t‖² + mean_k ‖ψ(z_{t+k}) − s_{t+k}‖² + w mean_k ‖z_{t+k} − φ(s_{t+k})‖²,   ◀
+        z_{t+k} = K z_{t+k−1} + B a_{t+k−1},  z_t = φ(s_t)
+    Gradient step on L (Adam, gradient norm clipped)
+    every N steps: open-loop error on test segments: from s_C roll the model H steps with the actions (its own predictions fed back)
+end for
+Report the error before training, after training and of the no-change baseline (last state held)
+```
+
+### S04 Deep Kalman Filter
+
+Parent: W06 · Change: nonlinear Gaussian state-space model with variational inference
+
+```text
+Input  : transition p(z_t | z_{t−1}, a_{t−1}) (gated), emission p(s_t | z_t),   ◀
+    inference q(z_t | z_{t−1}, s_{t:T}) by a backward GRU + combiner
+Parameters : gradient steps K, batch size, learning rate, context C, horizon H
+D ← episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah); last 10% for test
+Normalize states by the training mean and std, actions by the action bound
+for k = 1, K do
+    Sample a minibatch of trajectory segments
+    L = −ELBO / T = (1/T) Σ_t [−E_q log p(s_t | z_t) + KL(q(z_t | z_{t−1}, s_{t:T}) ‖ p(z_t | z_{t−1}, a_{t−1}))]   ◀
+    Gradient step on L (Adam, gradient norm clipped)
+    every N steps: open-loop error on test segments: from the first C states: infer z (mean), then roll the transition mean H steps with the actions
+end for
+Report the error before training, after training and of the no-change baseline (last state held)
+```
+
+### S05 VRNN
+
+Parent: W06 · Change: per-step VAE latent inside an RNN
+
+```text
+Input  : GRU state h_t; prior p(z_t | h_{t−1}), inference q(z_t | s_t, h_{t−1}), generation p(s_t | z_t, h_{t−1}),   ◀
+    h_t = GRU(h_{t−1}, [φ_s(s_t), φ_z(z_t), a_t])
+Parameters : gradient steps K, batch size, learning rate, context C, horizon H
+D ← episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah); last 10% for test
+Normalize states by the training mean and std, actions by the action bound
+for k = 1, K do
+    Sample a minibatch of trajectory segments
+    L = −ELBO / T = (1/T) Σ_t [−E_q log p(s_t | z_t, h_{t−1}) + KL(q(z_t | s_t, h_{t−1}) ‖ p(z_t | h_{t−1}))]   ◀
+    Gradient step on L (Adam, gradient norm clipped)
+    every N steps: open-loop error on test segments: from the first C states: infer z (mean), then roll the transition mean H steps with the actions
+end for
+Report the error before training, after training and of the no-change baseline (last state held)
 ```
 
 ## Sources
