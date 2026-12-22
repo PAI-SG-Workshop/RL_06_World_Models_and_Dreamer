@@ -9,6 +9,26 @@ AutoEncoder_Breakout,11,,,,,,,,,,,,,,637.0
 AutoEncoder_Breakout,12,,,,,,,,,,,,,,637.0
 AutoEncoder_Breakout,13,,,,,,,,,,,,,,612.7
 AutoEncoder_Breakout,14,,,,,,,,,,,,,,613.4
+Deep_Kalman_Filter_HalfCheetah,10,,,,,,,,,,,,,,1781.9
+Deep_Kalman_Filter_HalfCheetah,11,,,,,,,,,,,,,,1785.1
+Deep_Kalman_Filter_HalfCheetah,12,,,,,,,,,,,,,,1781.5
+Deep_Kalman_Filter_HalfCheetah,13,,,,,,,,,,,,,,1797.0
+Deep_Kalman_Filter_HalfCheetah,14,,,,,,,,,,,,,,1801.3
+Deep_Kalman_Filter_InvertedPendulum,10,,,,,,,,,,,,,,1849.3
+Deep_Kalman_Filter_InvertedPendulum,11,,,,,,,,,,,,,,1855.8
+Deep_Kalman_Filter_InvertedPendulum,12,,,,,,,,,,,,,,1854.7
+Deep_Kalman_Filter_InvertedPendulum,13,,,,,,,,,,,,,,1874.4
+Deep_Kalman_Filter_InvertedPendulum,14,,,,,,,,,,,,,,1874.2
+Deep_Koopman_HalfCheetah,10,,,,,,,,,,,,,,362.7
+Deep_Koopman_HalfCheetah,11,,,,,,,,,,,,,,354.3
+Deep_Koopman_HalfCheetah,12,,,,,,,,,,,,,,346.2
+Deep_Koopman_HalfCheetah,13,,,,,,,,,,,,,,346.3
+Deep_Koopman_HalfCheetah,14,,,,,,,,,,,,,,351.6
+Deep_Koopman_InvertedPendulum,10,,,,,,,,,,,,,,369.5
+Deep_Koopman_InvertedPendulum,11,,,,,,,,,,,,,,367.0
+Deep_Koopman_InvertedPendulum,12,,,,,,,,,,,,,,368.1
+Deep_Koopman_InvertedPendulum,13,,,,,,,,,,,,,,367.1
+Deep_Koopman_InvertedPendulum,14,,,,,,,,,,,,,,368.8
 Dreamer_V1_Breakout,10,False,,0.85,1.0712142642814275,"[100039, 0.4, 0.0]",,,,,,,,,3029.5
 Dreamer_V1_Breakout,11,False,,0.6,0.9165151389911679,"[100148, 0.4, 0.0]",,,,,,,,,2871.3
 Dreamer_V1_Breakout,12,False,,0.52,0.8772684879784524,"[100167, 0.4, 0.0]",,,,,,,,,2862.5
@@ -64,6 +84,11 @@ Gaussian_RSSM_HalfCheetah,11,False,,-271.1542321276276,72.55536818623335,,,,,,,,
 Gaussian_RSSM_HalfCheetah,12,False,,-254.82973164044986,63.99943367009574,,,,,,,,,,1527.3
 Gaussian_RSSM_HalfCheetah,13,False,,-246.13514203654822,74.70263036652922,,,,,,,,,,1529.8
 Gaussian_RSSM_HalfCheetah,14,False,,-254.48586032611,65.92567815383259,,,,,,,,,,1551.1
+HNN_InvertedPendulum,10,,,,,,,,,,,,,,1663.0
+HNN_InvertedPendulum,11,,,,,,,,,,,,,,1662.8
+HNN_InvertedPendulum,12,,,,,,,,,,,,,,1657.3
+HNN_InvertedPendulum,13,,,,,,,,,,,,,,1640.6
+HNN_InvertedPendulum,14,,,,,,,,,,,,,,1619.2
 I_JEPA_Breakout,10,,,,,,,,,,,,,,296.5
 I_JEPA_Breakout,11,,,,,,,,,,,,,,285.5
 I_JEPA_Breakout,12,,,,,,,,,,,,,,277.4
@@ -114,6 +139,16 @@ MuZero_MountainCar,11,False,,-200.0,0.0,,,,,,,,,,4971.1
 MuZero_MountainCar,12,False,,-200.0,0.0,,,,,,,,,,4909.7
 MuZero_MountainCar,13,False,,-200.0,0.0,,,,,,,,,,4438.4
 MuZero_MountainCar,14,False,,-200.0,0.0,,,,,,,,,,4385.1
+Neural_ODE_HalfCheetah,10,,,,,,,,,,,,,,542.1
+Neural_ODE_HalfCheetah,11,,,,,,,,,,,,,,543.5
+Neural_ODE_HalfCheetah,12,,,,,,,,,,,,,,543.7
+Neural_ODE_HalfCheetah,13,,,,,,,,,,,,,,541.4
+Neural_ODE_HalfCheetah,14,,,,,,,,,,,,,,544.9
+Neural_ODE_InvertedPendulum,10,,,,,,,,,,,,,,596.0
+Neural_ODE_InvertedPendulum,11,,,,,,,,,,,,,,588.3
+Neural_ODE_InvertedPendulum,12,,,,,,,,,,,,,,587.3
+Neural_ODE_InvertedPendulum,13,,,,,,,,,,,,,,585.5
+Neural_ODE_InvertedPendulum,14,,,,,,,,,,,,,,584.6
 PlaNet_CartPole,10,False,,242.3,102.16383900382756,,,,,,,,,,1630.9
 PlaNet_CartPole,11,False,,255.41,139.08350693018926,,,,,,,,,,1624.1
 PlaNet_CartPole,12,False,,271.42,129.31010633357317,,,,,,,,,,1613.1
@@ -134,3 +169,13 @@ V_JEPA_Breakout,11,,,,,,,,,,,,,,1745.1
 V_JEPA_Breakout,12,,,,,,,,,,,,,,1857.1
 V_JEPA_Breakout,13,,,,,,,,,,,,,,1871.1
 V_JEPA_Breakout,14,,,,,,,,,,,,,,1875.0
+VRNN_HalfCheetah,10,,,,,,,,,,,,,,2385.9
+VRNN_HalfCheetah,11,,,,,,,,,,,,,,2383.1
+VRNN_HalfCheetah,12,,,,,,,,,,,,,,2380.3
+VRNN_HalfCheetah,13,,,,,,,,,,,,,,2370.2
+VRNN_HalfCheetah,14,,,,,,,,,,,,,,2317.8
+VRNN_InvertedPendulum,10,,,,,,,,,,,,,,2455.7
+VRNN_InvertedPendulum,11,,,,,,,,,,,,,,2502.0
+VRNN_InvertedPendulum,12,,,,,,,,,,,,,,2487.4
+VRNN_InvertedPendulum,13,,,,,,,,,,,,,,2477.7
+VRNN_InvertedPendulum,14,,,,,,,,,,,,,,2335.8

@@ -48,6 +48,10 @@ Model information in this README is generated from the working-group model list 
 |---|---|---|---|---|---|
 | Action_conditioned_JEPA_Breakout | 5 | - | - | - | - |
 | AutoEncoder_Breakout | 5 | - | - | - | - |
+| Deep_Kalman_Filter_HalfCheetah | 5 | - | - | - | - |
+| Deep_Kalman_Filter_InvertedPendulum | 5 | - | - | - | - |
+| Deep_Koopman_HalfCheetah | 5 | - | - | - | - |
+| Deep_Koopman_InvertedPendulum | 5 | - | - | - | - |
 | Dreamer_V1_Breakout | 5 | 0/5 | - | 0.750 | - |
 | Dreamer_V1_CartPole | 5 | 0/5 | - | 160.542 | - |
 | Dreamer_V1_HalfCheetah | 5 | 0/5 | - | 1399.359 | - |
@@ -59,6 +63,7 @@ Model information in this README is generated from the working-group model list 
 | Dreamer_V3_HalfCheetah | 5 | 0/5 | - | 1654.044 | - |
 | Gaussian_RSSM_CartPole | 5 | 0/5 | - | 188.190 | - |
 | Gaussian_RSSM_HalfCheetah | 5 | 0/5 | - | -258.717 | - |
+| HNN_InvertedPendulum | 5 | - | - | - | - |
 | I_JEPA_Breakout | 5 | - | - | - | - |
 | Latent_Representation_AE_Breakout | 5 | - | - | - | - |
 | Latent_Representation_AE_HalfCheetah | 5 | - | - | - | - |
@@ -69,9 +74,13 @@ Model information in this README is generated from the working-group model list 
 | MuZero_FrozenLake | 5 | 0/5 | - | 0.008 | - |
 | MuZero_MountainCar | 5 | 0/5 | - | -200.000 | - |
 | Multi_horizon_JEPA_Breakout | 5 | - | - | - | - |
+| Neural_ODE_HalfCheetah | 5 | - | - | - | - |
+| Neural_ODE_InvertedPendulum | 5 | - | - | - | - |
 | PlaNet_CartPole | 5 | 0/5 | - | 250.294 | - |
 | PlaNet_HalfCheetah | 5 | 0/5 | - | -15.244 | - |
 | Temporal_JEPA_Breakout | 5 | - | - | - | - |
+| VRNN_HalfCheetah | 5 | - | - | - | - |
+| VRNN_InvertedPendulum | 5 | - | - | - | - |
 | V_JEPA_Breakout | 5 | - | - | - | - |
 
 Source: results/summary.csv; curves: results/curves/
